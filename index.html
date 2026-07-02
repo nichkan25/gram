@@ -1,0 +1,192 @@
+﻿﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+<title>คนจำนวนสามคน</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+}
+
+header {
+  background-color: #d0d9ff;
+  padding: 30px;
+  text-align: center;
+  font-size: 35px;
+  color: white;
+}
+
+nav {
+  float: left;
+  width: 20%;
+  height: 350px; 
+  background: #91a7ff;
+  padding: 20px;
+}
+
+nav ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+nav ul li {
+  margin-bottom: 12px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  cursor: pointer;
+  display: block;
+  padding: 5px;
+}
+
+nav ul li a:hover {
+  color: #4A90E2;
+  background-color: #e1e8ed;
+  border-radius: 4px;
+}
+
+
+.content-wrapper {
+  float: left;
+  width: 80%;
+}
+
+article {
+  float: left;
+  padding: 20px;
+  width: 68.75%; /* ปรับสัดส่วนให้เข้ากับ wrapper 80% */
+  background-color: #FF6666;
+  height: 350px; 
+  text-align: center;
+}
+
+.friend-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  border: 3px solid #FF6666;
+}
+
+aside {
+  float: left;
+  padding: 20px;
+  width: 31.25%; /* ปรับสัดส่วนให้เข้ากับ wrapper 80% */
+  background-color: #FF3366;
+  height: 350px; 
+}
+
+section::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+footer {
+  background-color: #FF66CC;
+  padding: 10px;
+  text-align: center;
+  color: white;
+}
+
+
+#friend-box-2, #friend-box-3 {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  nav, .content-wrapper, article, aside {
+    width: 100%;
+    height: auto;
+  }
+}
+</style>
+</head>
+<body>
+
+  <header>
+    <h2>รายชื่อเพื่อน</h2>
+  </header>
+
+  <section>
+    
+    <nav>
+      <h3>รายชื่อเพื่อน</h3>
+      <ul>
+        <li><a onclick="showFriend(1)">มาย</a></li>
+        <li><a onclick="showFriend(2)">ปอ</a></li>
+        <li><a onclick="showFriend(3)">เนส</a></li>
+      </ul>
+    </nav>
+    
+    <div class="content-wrapper">
+      
+      <div id="friend-box-1">
+        <article>
+          <img src="mind.jpg" alt="ณัฐณิชา" width="400" height="200">
+          <h1>ณัฐณิชา ชลอชน</h1>
+          <p>ณัฐณิชา เป็นคนที่เฟรนลี่  น่ารัก คุยเก่ง คอยช่วยเหลือคนอื่น มีน้ำใจ</p>
+        </article>
+        <aside>
+          <h3>ข้อมูลเพิ่มเติม</h3>
+          <p><strong><span style='font-size:100px;'>&#128103;</span></strong>ยิ้มเยอะๆน้ะจ๊ะ</p>
+        </aside>
+      </div>
+
+      <div id="friend-box-2">
+        <article>
+         <img src="por.jpg" alt="วรกานต์" width="400" height="200">
+          <h1>วรกานต์ ผุยลานวงศ์</h1>
+          <p>เป็นคนคุยเก่ง ตัวสูงๆ เฟรนลี่ หัวเราะง่าย คอยซัพพอร์ทเพือน</p>
+        </article>
+        <aside>
+          <h3>ข้อมูลเพิ่มเติม</h3>
+          <p><strong><span style='font-size:100px;'>&#128250;</span></strong>ทำไมชอบช็อตฟิล</p>
+        </aside>
+      </div>
+
+      <div id="friend-box-3">
+        <article>
+           <img src="nes.jpg" alt="มณีรัช ฐานะ" width="400" height="200">
+          <h1>มณีรัช ฐานะ</h1>
+          <p>เป็นคนใจดีตลก หัวเราะง่าย เป็นคนขยัน มีความคิดเป็นผู้นำ และเป็นคนคุยเก่ง</p>
+        </article>
+        <aside>
+          <h3>ข้อมูลเพิ่มเติม</h3>
+          <p><strong><span style='font-size:100px;'>&#128302;</span>
+</strong>เป็นคนที่ตะเล้กกก</p>
+        </aside>
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    <p> By เฟด้า &copy; 2026</p>
+  </footer>
+
+  <script>
+    function showFriend(friendNumber) {
+
+      document.getElementById('friend-box-1').style.display = 'none';
+      document.getElementById('friend-box-2').style.display = 'none';
+      document.getElementById('friend-box-3').style.display = 'none';
+      
+
+      document.getElementById('friend-box-' + friendNumber).style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
